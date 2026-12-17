@@ -21,6 +21,7 @@
           background:var(--card); display:flex; flex-direction:column; }
   .shot { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:4/5;
           background:var(--bg); overflow:hidden; text-decoration:none; }
+  .shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .ph { font-size:40px; font-weight:600; color:var(--muted); letter-spacing:.04em; }
   .meta { padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .top { display:flex; align-items:start; gap:8px; justify-content:space-between; }
@@ -42,7 +43,7 @@
 </header>
 <main>
 <article class="card">
-  <a class="shot" href="https://goost-label-dashboard.vercel.app/" target="_blank" rel="noopener"><span class="ph" aria-hidden="true">@</span></a>
+  <a class="shot" href="https://goost-label-dashboard.vercel.app/" target="_blank" rel="noopener"><span class="ph" aria-hidden="true">@</span><img src="shots/1.png" alt="Скриншот: @johnomest" loading="lazy"></a>
   <div class="meta">
     <div class="top"><h2>@johnomest</h2><span class="badge part">Частично</span></div>
     <p>Посмотреть всю статистику лейбла и получить инсайты</p>
@@ -50,5 +51,10 @@
   </div>
 </article>
 </main>
+<script>
+  document.querySelectorAll(".shot img").forEach(function (img) {
+    img.addEventListener("error", function () { img.remove(); });
+  });
+</script>
 </body>
 </html>
