@@ -24,12 +24,14 @@
                       box-sizing:border-box; padding:0 10px; border:1px solid var(--line);
                       border-radius:99px; font:inherit; font-size:11px; line-height:1;
                       white-space:nowrap; color:var(--muted); }
-  .note-btn, .bot-link { gap:4px; background:transparent; border-color:var(--fg); color:var(--fg);
+  .note-btn, .bot-link { gap:4px; background:transparent;
               transition:background .2s, color .2s, border-color .2s; }
-  .note-btn { cursor:help; }
-  .bot-link { text-decoration:none; }
-  .note:hover .note-btn, .bot-link:hover, .bot-link:focus-visible {
+  .note-btn { cursor:help; border-color:var(--fg); color:var(--fg); }
+  .bot-link { text-decoration:none; border-color:#2aabee; color:#2aabee; }
+  .note:hover .note-btn, .note:focus-within .note-btn {
     background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .bot-link:hover, .bot-link:focus-visible {
+    background:#2aabee; color:#fff; border-color:#2aabee; }
   .note-bubble { position:absolute; bottom:calc(100% + 16px); left:0; z-index:20;
                  width:230px; max-width:calc(100vw - 56px);
                  padding:10px 12px; border-radius:16px; background:var(--bg); color:var(--fg);
@@ -41,8 +43,6 @@
   .note-bubble::before { content:""; position:absolute; bottom:-6px; left:12px; width:10px; height:10px;
                          background:var(--bg); border-right:1px solid var(--line);
                          border-bottom:1px solid var(--line); transform:rotate(45deg); }
-  .note:hover .note-btn, .note:focus-within .note-btn {
-    background:var(--fg); color:var(--bg); border-color:var(--fg); }
   .note:hover .note-bubble, .note:focus-within .note-bubble {
     opacity:1; visibility:visible; transform:none; }
   .note-btn:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
