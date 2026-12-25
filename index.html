@@ -20,12 +20,16 @@
   .card { position:relative; border:1px solid var(--line); border-radius:24px; overflow:visible;
           background:var(--card); display:flex; flex-direction:column; }
   .note { position:relative; display:flex; }
-  .note-btn, .badge { display:inline-flex; align-items:center; justify-content:center; height:24px;
+  .note-btn, .badge, .bot-link { display:inline-flex; align-items:center; justify-content:center; height:24px;
                       box-sizing:border-box; padding:0 10px; border:1px solid var(--line);
                       border-radius:99px; font:inherit; font-size:11px; line-height:1;
                       white-space:nowrap; color:var(--muted); }
-  .note-btn { gap:4px; background:transparent; cursor:help; border-color:var(--fg); color:var(--fg);
+  .note-btn, .bot-link { gap:4px; background:transparent; border-color:var(--fg); color:var(--fg);
               transition:background .2s, color .2s, border-color .2s; }
+  .note-btn { cursor:help; }
+  .bot-link { text-decoration:none; }
+  .note:hover .note-btn, .bot-link:hover, .bot-link:focus-visible {
+    background:var(--fg); color:var(--bg); border-color:var(--fg); }
   .note-bubble { position:absolute; bottom:calc(100% + 16px); left:0; z-index:20;
                  width:230px; max-width:calc(100vw - 56px);
                  padding:10px 12px; border-radius:16px; background:var(--bg); color:var(--fg);
@@ -71,11 +75,11 @@
 <body>
 <header>
   <h1>Формфактор. Нейронеделя</h1>
-  <p>18 работ · 21–25 декабря</p>
+  <p>21 работа · 21–25 декабря</p>
 </header>
 <main>
 <article class="card">
-  <a class="shot" href="https://kaninovaldar.github.io/gulyay/" target="_blank" rel="noopener" aria-label="Открыть: @aldari1kk"><span class="ph" aria-hidden="true">A</span><img src="shots/1.png?v=3" alt="Скриншот: @aldari1kk" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://kaninovaldar.github.io/gulyay/" target="_blank" rel="noopener" aria-label="Открыть: @aldari1kk"><span class="ph" aria-hidden="true">A</span><img src="shots/1.png?v=4" alt="Скриншот: @aldari1kk" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/aldari1kk" target="_blank" rel="noopener">@aldari1kk</a></h2></div>
     
@@ -89,11 +93,12 @@
 Сюда еще точно случайное место первой кнопкой и лепота. И аишку, которая подскажет по твоей локации ближайшее прикольное, или маршрут составит. Я сам кстати впервые за 15 лет был в Москве в октябре, мне бы пригодилось :)))</span>
     </div>
     
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://petrischev.github.io/mini-app-challenge/?v=5d37768" target="_blank" rel="noopener" aria-label="Открыть: @Aleksandr_Petrischev"><span class="ph" aria-hidden="true">A</span><img src="shots/2.png?v=3" alt="Скриншот: @Aleksandr_Petrischev" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://petrischev.github.io/mini-app-challenge/?v=5d37768" target="_blank" rel="noopener" aria-label="Открыть: @Aleksandr_Petrischev"><span class="ph" aria-hidden="true">A</span><img src="shots/2.png?v=4" alt="Скриншот: @Aleksandr_Petrischev" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/Aleksandr_Petrischev" target="_blank" rel="noopener">@Aleksandr_Petrischev</a></h2></div>
     <p>Помогает автовладельцу следить за пробегом и не пропускать сроки обслуживания.</p>
@@ -103,11 +108,12 @@
       <span class="note-bubble" role="tooltip">слушай, я даже почитал че там на рынке у конкурентов, можно отстроиться и нихуево запушить. Если еще объединиться с сервисами солидными, а не с дилерами, вообще можно их ушатать всех. Но тут конечно дело в базе, ее придется скребсти по сусекам, а это целая ветка пиздеца. В остальном очень круто. У меня к сожалению и тачки нет, но на заметку возьму, что так можно вообще. Выглядит удобно. Но опять же упрощать есть где. Лайк.</span>
     </div>
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://anastaazie.github.io/mini-app-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @anastaazie"><span class="ph" aria-hidden="true">A</span><img src="shots/3.png?v=3" alt="Скриншот: @anastaazie" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://anastaazie.github.io/mini-app-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @anastaazie"><span class="ph" aria-hidden="true">A</span><img src="shots/3.png?v=4" alt="Скриншот: @anastaazie" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/anastaazie" target="_blank" rel="noopener">@anastaazie</a></h2></div>
     <p>Составь план из заметки и выбери дело, на которое сейчас хватит времени и сил.</p>
@@ -119,11 +125,12 @@
 Очень интересно было бы самому покопать оценку времени задачи. Идея топ, если будет хорошо работать именно эта механика. Реально столько освобождает забот и можно не замечая так двигаться в нужном векторе. Короче точно есть где разгуляться :)</span>
     </div>
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://anastasiiatyurnina392-bot.github.io/kbzhu-miniapp/" target="_blank" rel="noopener" aria-label="Открыть: @anastasiia_tuyrnina"><span class="ph" aria-hidden="true">A</span><img src="shots/4.png?v=3" alt="Скриншот: @anastasiia_tuyrnina" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://anastasiiatyurnina392-bot.github.io/kbzhu-miniapp/" target="_blank" rel="noopener" aria-label="Открыть: @anastasiia_tuyrnina"><span class="ph" aria-hidden="true">A</span><img src="shots/4.png?v=4" alt="Скриншот: @anastasiia_tuyrnina" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/anastasiia_tuyrnina" target="_blank" rel="noopener">@anastasiia_tuyrnina</a></h2></div>
     <p>Быстро записываю привычную еду, меняю порции и сразу вижу КБЖУ и остаток за день.</p>
@@ -137,11 +144,12 @@
 Первый шаг достойный. Ай лайк ит!</span>
     </div>
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://artexxik.github.io/mini-app-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @artexxxik"><span class="ph" aria-hidden="true">A</span><img src="shots/5.png?v=3" alt="Скриншот: @artexxxik" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://artexxik.github.io/mini-app-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @artexxxik"><span class="ph" aria-hidden="true">A</span><img src="shots/5.png?v=4" alt="Скриншот: @artexxxik" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/artexxxik" target="_blank" rel="noopener">@artexxxik</a></h2></div>
     <p>Сразу видно, какие кормления уже отмечены и когда следующая порция.</p>
@@ -153,11 +161,12 @@
 Есть домысел, что у братьев наших меньшех не так часто меняется принцип кормления (по крайней мере у моих собачников константа). Один раз выставил дефолт, дальше тупо автоматом добавляешь приемы, а вот данные править только если чет пошло не по плану. Или если принцип поменялся. Еще большая экономия времени, если я выкупил.</span>
     </div>
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://arinka300103-dotcom.github.io/mini-apps-challenge/stage-2/app/" target="_blank" rel="noopener" aria-label="Открыть: @badambambae"><span class="ph" aria-hidden="true">B</span><img src="shots/6.png?v=3" alt="Скриншот: @badambambae" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://arinka300103-dotcom.github.io/mini-apps-challenge/stage-2/app/" target="_blank" rel="noopener" aria-label="Открыть: @badambambae"><span class="ph" aria-hidden="true">B</span><img src="shots/6.png?v=4" alt="Скриншот: @badambambae" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/badambambae" target="_blank" rel="noopener">@badambambae</a></h2></div>
     <p>Мини-апп помогает за пару минут выбрать, что приготовить, с учётом настроения, вкусовых предпочтений и продуктов, которые есть дома.</p>
@@ -167,11 +176,12 @@
       <span class="note-bubble" role="tooltip">ну это имба тотальная. Очень много идей по ходу как еще упростить, но не потерять суть появилось. Это одна из моих главных болей тоже. Сюда точно распознавание продуктов прям из холодильника/на полках, тот же голосовой ввод, и БОЛЬШЕ МЕМОВ. ПРОИСХОДИТ ХИХИКОНЬЕ! Класс, впечатлен, супер хорошо!</span>
     </div>
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://denismesser.github.io/neuro-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @DenisMeser"><span class="ph" aria-hidden="true">D</span><img src="shots/7.png?v=3" alt="Скриншот: @DenisMeser" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://denismesser.github.io/neuro-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @DenisMeser"><span class="ph" aria-hidden="true">D</span><img src="shots/7.png?v=4" alt="Скриншот: @DenisMeser" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/DenisMeser" target="_blank" rel="noopener">@DenisMeser</a></h2></div>
     <p>Помогает не забыть записать кормление и сразу увидеть расход смеси и подгузников.</p>
@@ -181,33 +191,36 @@
       <span class="note-bubble" role="tooltip">Уже отвечал. Отдал подруге с грудничком на тест, она оценила. Так что тотальный газ. Потенциал заряженный. У меня просто бейбика еще нет :(((</span>
     </div>
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://diam1d.github.io/ff_chalenge/" target="_blank" rel="noopener" aria-label="Открыть: @Dmitry_ArtRestart"><span class="ph" aria-hidden="true">D</span><img src="shots/8.png?v=3" alt="Скриншот: @Dmitry_ArtRestart" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://diam1d.github.io/ff_chalenge/" target="_blank" rel="noopener" aria-label="Открыть: @Dmitry_ArtRestart"><span class="ph" aria-hidden="true">D</span><img src="shots/8.png?v=4" alt="Скриншот: @Dmitry_ArtRestart" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/Dmitry_ArtRestart" target="_blank" rel="noopener">@Dmitry_ArtRestart</a></h2></div>
     <p>Передайте семейное поручение и увидьте, кто его принял и что готово.</p>
     <div class="meta-foot">
     
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://klaymendel-art.github.io/neurochallenge_gubanovars/" target="_blank" rel="noopener" aria-label="Открыть: @gubanovars"><span class="ph" aria-hidden="true">G</span><img src="shots/9.png?v=3" alt="Скриншот: @gubanovars" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://klaymendel-art.github.io/neurochallenge_gubanovars/" target="_blank" rel="noopener" aria-label="Открыть: @gubanovars"><span class="ph" aria-hidden="true">G</span><img src="shots/9.png?v=4" alt="Скриншот: @gubanovars" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/gubanovars" target="_blank" rel="noopener">@gubanovars</a></h2></div>
     <p>Pawsport помогает хранить анализы и заключения питомца в одном месте, чтобы быстро показать их ветеринару на приёме.</p>
     <div class="meta-foot">
     
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://irvory.github.io/FF_challenge/" target="_blank" rel="noopener" aria-label="Открыть: @irvory0211"><span class="ph" aria-hidden="true">I</span><img src="shots/10.png?v=3" alt="Скриншот: @irvory0211" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://irvory.github.io/FF_challenge/" target="_blank" rel="noopener" aria-label="Открыть: @irvory0211"><span class="ph" aria-hidden="true">I</span><img src="shots/10.png?v=4" alt="Скриншот: @irvory0211" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/irvory0211" target="_blank" rel="noopener">@irvory0211</a></h2></div>
     <p>Напоминает переставить машину до начала ограничения парковки.</p>
@@ -219,11 +232,12 @@
 ПС уведомления обязательны! Тогда точно уносите!</span>
     </div>
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://lika-alt.github.io/neurochallenge/" target="_blank" rel="noopener" aria-label="Открыть: @itsbullet"><span class="ph" aria-hidden="true">I</span><img src="shots/11.png?v=3" alt="Скриншот: @itsbullet" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://lika-alt.github.io/neurochallenge/" target="_blank" rel="noopener" aria-label="Открыть: @itsbullet"><span class="ph" aria-hidden="true">I</span><img src="shots/11.png?v=4" alt="Скриншот: @itsbullet" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/itsbullet" target="_blank" rel="noopener">@itsbullet</a></h2></div>
     <p>Найти замену на смену без личного обзвона коллег, с подтверждением администратора.</p>
@@ -233,22 +247,58 @@
       <span class="note-bubble" role="tooltip">Ну прям база базовая. Не доебаться. Сюда трох бэкенда навалить и можно смело выпускать. Как же это заберут многие, уверен. В жизни поле непаханое таких Quality of Life штучек. Брависсимо!</span>
     </div>
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://kariineeg.github.io/AI-Challenge/" target="_blank" rel="noopener" aria-label="Открыть: @kariineeg"><span class="ph" aria-hidden="true">K</span><img src="shots/12.png?v=3" alt="Скриншот: @kariineeg" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://kariineeg.github.io/AI-Challenge/" target="_blank" rel="noopener" aria-label="Открыть: @kariineeg"><span class="ph" aria-hidden="true">K</span><img src="shots/12.png?v=4" alt="Скриншот: @kariineeg" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/kariineeg" target="_blank" rel="noopener">@kariineeg</a></h2></div>
     <p>НОСИ помогает за пару минут выбрать образ под погоду, заменить детали и сохранить любимые сочетания, чтобы утром меньше спешить.</p>
     <div class="meta-foot">
     
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://teplometria-bit.github.io/Ff-Chalendge/" target="_blank" rel="noopener" aria-label="Открыть: @Leonid_Kp"><span class="ph" aria-hidden="true">L</span><img src="shots/13.png?v=3" alt="Скриншот: @Leonid_Kp" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://kirylpier.github.io/FormFactor-Challenge/" target="_blank" rel="noopener" aria-label="Открыть: @kiryl_pier"><span class="ph" aria-hidden="true">K</span><img src="shots/19.png?v=4" alt="Скриншот: @kiryl_pier" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/kiryl_pier" target="_blank" rel="noopener">@kiryl_pier</a></h2></div>
+    <p>Готовое сообщение клиенту на русском или польском за 10–15 секунд.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">по лифту уже отвечал, там все круто технически, надеюсь работает для тебя.
+
+Но вот первое приложение прям кьюти. Ну тупа вот эталон минималистичности под конкретную болячку. Тоже из разряда QOL штук. Я прям фанат такого. И не буду скрывать, что ждал именно такого :) Круто!</span>
+    </div>
+    <span class="badge done">Готово</span>
+    
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://quick-indigo-sjbapnv.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть: @kiryl_pier"><span class="ph" aria-hidden="true">K</span><img src="shots/20.png?v=4" alt="Скриншот: @kiryl_pier" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/kiryl_pier" target="_blank" rel="noopener">@kiryl_pier</a></h2></div>
+    
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">по лифту уже отвечал, там все круто технически, надеюсь работает для тебя.
+
+Но вот первое приложение прям кьюти. Ну тупа вот эталон минималистичности под конкретную болячку. Тоже из разряда QOL штук. Я прям фанат такого. И не буду скрывать, что ждал именно такого :) Круто!</span>
+    </div>
+    <span class="badge done">Готово</span>
+    
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://teplometria-bit.github.io/Ff-Chalendge/" target="_blank" rel="noopener" aria-label="Открыть: @Leonid_Kp"><span class="ph" aria-hidden="true">L</span><img src="shots/13.png?v=4" alt="Скриншот: @Leonid_Kp" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/Leonid_Kp" target="_blank" rel="noopener">@Leonid_Kp</a></h2></div>
     <p>Следуй программе, записывай результаты и отслеживай прогресс в одном месте.</p>
@@ -258,11 +308,12 @@
       <span class="note-bubble" role="tooltip">тяжеловес в здании. Я не знаю, есть ли такое на рынке, но выглядит мега солидно. Под капотом тоже наворотил, это пока фаворит с точки зрения потовыделения, для трех дней ТУПА ВАУ. Прям можно многое там еще крутить и развивать в самостоятельный продукт. Аплодисменты!</span>
     </div>
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://cavalimmm-create.github.io/first-project/" target="_blank" rel="noopener" aria-label="Открыть: @marinavlady"><span class="ph" aria-hidden="true">M</span><img src="shots/14.png?v=3" alt="Скриншот: @marinavlady" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://cavalimmm-create.github.io/first-project/" target="_blank" rel="noopener" aria-label="Открыть: @marinavlady"><span class="ph" aria-hidden="true">M</span><img src="shots/14.png?v=4" alt="Скриншот: @marinavlady" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/marinavlady" target="_blank" rel="noopener">@marinavlady</a></h2></div>
     <p>Отмечайте привычки каждый день и видите прогресс</p>
@@ -272,22 +323,36 @@
       <span class="note-bubble" role="tooltip">За биг пикл респект, с точки зрения исполнения топчик. Но к сожалению калорийности самой идеи нет, эх... Хотя я очень попытался ее отыскать. Если цель была чисто потрогать, покопаться в этом всем - отлично. А большего может и не надо. Надеюсь было полезно :)</span>
     </div>
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://polyaschee.github.io/challenge-app/" target="_blank" rel="noopener" aria-label="Открыть: @polyaschee"><span class="ph" aria-hidden="true">P</span><img src="shots/15.png?v=3" alt="Скриншот: @polyaschee" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://wishlist-production-614cb436.up.railway.app" target="_blank" rel="noopener" aria-label="Открыть: @pollintus"><span class="ph" aria-hidden="true">P</span><img src="shots/21.png?v=4" alt="Скриншот: @pollintus" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/pollintus" target="_blank" rel="noopener">@pollintus</a></h2></div>
+    
+    <div class="meta-foot">
+    
+    
+    <a class="bot-link" href="https://t.me/polly_wishlist_bot" target="_blank" rel="noopener">Открыть бота ↗</a>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://polyaschee.github.io/challenge-app/" target="_blank" rel="noopener" aria-label="Открыть: @polyaschee"><span class="ph" aria-hidden="true">P</span><img src="shots/15.png?v=4" alt="Скриншот: @polyaschee" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/polyaschee" target="_blank" rel="noopener">@polyaschee</a></h2></div>
     <p>Расскажи, как прошёл день, и получи чек на память.</p>
     <div class="meta-foot">
     
     <span class="badge part">Частично</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://kllmvrd.github.io/app/" target="_blank" rel="noopener" aria-label="Открыть: @uxiustina"><span class="ph" aria-hidden="true">U</span><img src="shots/16.png?v=3" alt="Скриншот: @uxiustina" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://kllmvrd.github.io/app/" target="_blank" rel="noopener" aria-label="Открыть: @uxiustina"><span class="ph" aria-hidden="true">U</span><img src="shots/16.png?v=4" alt="Скриншот: @uxiustina" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/uxiustina" target="_blank" rel="noopener">@uxiustina</a></h2></div>
     <p>Подбор рецептов по продуктам, времени и КБЖУ с граммовками на порцию.</p>
@@ -297,11 +362,12 @@
       <span class="note-bubble" role="tooltip">Вот это прям зрелый продуктовый результат. С точки зрения проработки идеи - сильно. С точки зрения исполнения - сильно. Результат в целом - заебись. Постаралась на славу!</span>
     </div>
     <span class="badge done">Готово</span>
+    
   </div>
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://paqueteke.github.io/stage-completion/" target="_blank" rel="noopener" aria-label="Открыть: @voskkris"><span class="ph" aria-hidden="true">V</span><img src="shots/17.png?v=3" alt="Скриншот: @voskkris" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://paqueteke.github.io/stage-completion/" target="_blank" rel="noopener" aria-label="Открыть: @voskkris"><span class="ph" aria-hidden="true">V</span><img src="shots/17.png?v=4" alt="Скриншот: @voskkris" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/voskkris" target="_blank" rel="noopener">@voskkris</a></h2></div>
     
@@ -309,7 +375,7 @@
   </div>
 </article>
 <article class="card">
-  <a class="shot" href="https://acvadesignsm.github.io/Challenge/app/?v=6" target="_blank" rel="noopener" aria-label="Открыть: @acva_acva"><span class="ph" aria-hidden="true">A</span><img src="shots/18.png?v=3" alt="Скриншот: @acva_acva" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <a class="shot" href="https://acvadesignsm.github.io/Challenge/app/?v=6" target="_blank" rel="noopener" aria-label="Открыть: @acva_acva"><span class="ph" aria-hidden="true">A</span><img src="shots/18.png?v=4" alt="Скриншот: @acva_acva" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
     <div class="top"><h2><a href="https://t.me/acva_acva" target="_blank" rel="noopener">@acva_acva</a></h2></div>
     
