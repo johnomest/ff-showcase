@@ -17,37 +17,303 @@
   header p { color:var(--muted); margin:0; }
   main { max-width:1100px; margin:0 auto; padding:24px 16px 64px;
          display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); }
-  .card { border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  .card { position:relative; border:1px solid var(--line); border-radius:24px; overflow:visible;
           background:var(--card); display:flex; flex-direction:column; }
+  .note { position:relative; display:flex; }
+  .note-btn, .badge { display:inline-flex; align-items:center; justify-content:center; height:24px;
+                      box-sizing:border-box; padding:0 10px; border:1px solid var(--line);
+                      border-radius:99px; font:inherit; font-size:11px; line-height:1;
+                      white-space:nowrap; color:var(--muted); }
+  .note-btn { gap:4px; background:transparent; cursor:help; border-color:var(--fg); color:var(--fg);
+              transition:background .2s, color .2s, border-color .2s; }
+  .note-bubble { position:absolute; bottom:calc(100% + 16px); left:0; z-index:20;
+                 width:230px; max-width:calc(100vw - 56px);
+                 padding:10px 12px; border-radius:16px; background:var(--bg); color:var(--fg);
+                 border:1px solid var(--line); box-shadow:0 12px 32px rgba(0,0,0,.28);
+                 font-size:12px; line-height:1.45; white-space:pre-wrap; text-align:left;
+                 opacity:0; visibility:hidden; transform:translateY(4px) scale(.97);
+                 transform-origin:bottom left; transition:opacity .18s, transform .18s, visibility .18s;
+                 pointer-events:none; }
+  .note-bubble::before { content:""; position:absolute; bottom:-6px; left:12px; width:10px; height:10px;
+                         background:var(--bg); border-right:1px solid var(--line);
+                         border-bottom:1px solid var(--line); transform:rotate(45deg); }
+  .note:hover .note-btn, .note:focus-within .note-btn {
+    background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .note:hover .note-bubble, .note:focus-within .note-bubble {
+    opacity:1; visibility:visible; transform:none; }
+  .note-btn:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
   .shot { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:9/16;
-          background:var(--bg); overflow:hidden; text-decoration:none; }
-  .shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+          background:var(--bg); overflow:hidden; text-decoration:none; border-radius:23px 23px 0 0; }
+  .shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+              transition:transform .25s ease; }
+  .shot-hint { position:absolute; right:10px; top:10px; z-index:1; display:inline-flex;
+               align-items:center; justify-content:center; height:24px; box-sizing:border-box;
+               padding:0 10px; border-radius:99px; background:rgba(0,0,0,.62); color:#fff;
+               font-size:11px; line-height:1; white-space:nowrap; backdrop-filter:blur(6px);
+               transition:background .2s, color .2s; }
+  .shot:hover img, .shot:focus-visible img { transform:scale(1.03); }
+  .shot:hover .shot-hint, .shot:focus-visible .shot-hint { background:var(--fg); color:var(--bg); }
+  .shot:focus-visible { outline:2px solid var(--fg); outline-offset:-2px; }
   .ph { font-size:40px; font-weight:600; color:var(--muted); letter-spacing:.04em; }
   .meta { padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .top { display:flex; align-items:start; gap:8px; justify-content:space-between; }
   h2 { font-size:16px; line-height:1.3; margin:0; }
-  .meta p { margin:0; font-size:14px; line-height:1.4; color:var(--muted); }
-  .badge { font-size:11px; padding:2px 8px; border-radius:99px; border:1px solid var(--line);
-           color:var(--muted); white-space:nowrap; }
+  h2 a { color:inherit; text-decoration:none; }
+  h2 a:hover { text-decoration:underline; }
+  .meta p { margin:0 0 8px; font-size:14px; line-height:1.4; color:var(--muted); }
+  .meta-foot { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:2px; }
+  .badge { min-width:74px; }
   .badge.part { border-color:#c9a227; color:#c9a227; }
-  .btn { margin-top:auto; display:inline-block; text-align:center; padding:9px 12px;
-         border-radius:10px; background:var(--fg); color:var(--bg); text-decoration:none;
-         font-size:14px; }
+  .badge.done { border-color:#2ea043; color:#2ea043; }
   .empty { grid-column:1/-1; color:var(--muted); }
 </style>
 </head>
 <body>
 <header>
   <h1>Формфактор. Нейронеделя</h1>
-  <p>1 работа · 21–25 декабря</p>
+  <p>18 работ · 21–25 декабря</p>
 </header>
 <main>
 <article class="card">
-  <a class="shot" href="https://goost-label-dashboard.vercel.app/" target="_blank" rel="noopener"><span class="ph" aria-hidden="true">@</span><img src="shots/1.png" alt="Скриншот: @johnomest" loading="lazy"></a>
+  <a class="shot" href="https://kaninovaldar.github.io/gulyay/" target="_blank" rel="noopener" aria-label="Открыть: @aldari1kk"><span class="ph" aria-hidden="true">A</span><img src="shots/1.png?v=3" alt="Скриншот: @aldari1kk" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
   <div class="meta">
-    <div class="top"><h2>@johnomest</h2><span class="badge part">Частично</span></div>
-    <p>Посмотреть всю статистику лейбла и получить инсайты</p>
-    <a class="btn" href="https://goost-label-dashboard.vercel.app/" target="_blank" rel="noopener">Открыть</a>
+    <div class="top"><h2><a href="https://t.me/aldari1kk" target="_blank" rel="noopener">@aldari1kk</a></h2></div>
+    
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Нихуя себе! Хочу такой же для Минска &lt;33333
+
+Действительно часто думал, что все эти аггрегаторы не выполняют одной функции, реально не понятно по итогу че кого, рейтинги какие-то, отзывы, прочая дрянь, а идти-то по итогу куда? Я не хочу выбирать.
+
+Сюда еще точно случайное место первой кнопкой и лепота. И аишку, которая подскажет по твоей локации ближайшее прикольное, или маршрут составит. Я сам кстати впервые за 15 лет был в Москве в октябре, мне бы пригодилось :)))</span>
+    </div>
+    
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://petrischev.github.io/mini-app-challenge/?v=5d37768" target="_blank" rel="noopener" aria-label="Открыть: @Aleksandr_Petrischev"><span class="ph" aria-hidden="true">A</span><img src="shots/2.png?v=3" alt="Скриншот: @Aleksandr_Petrischev" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/Aleksandr_Petrischev" target="_blank" rel="noopener">@Aleksandr_Petrischev</a></h2></div>
+    <p>Помогает автовладельцу следить за пробегом и не пропускать сроки обслуживания.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">слушай, я даже почитал че там на рынке у конкурентов, можно отстроиться и нихуево запушить. Если еще объединиться с сервисами солидными, а не с дилерами, вообще можно их ушатать всех. Но тут конечно дело в базе, ее придется скребсти по сусекам, а это целая ветка пиздеца. В остальном очень круто. У меня к сожалению и тачки нет, но на заметку возьму, что так можно вообще. Выглядит удобно. Но опять же упрощать есть где. Лайк.</span>
+    </div>
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://anastaazie.github.io/mini-app-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @anastaazie"><span class="ph" aria-hidden="true">A</span><img src="shots/3.png?v=3" alt="Скриншот: @anastaazie" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/anastaazie" target="_blank" rel="noopener">@anastaazie</a></h2></div>
+    <p>Составь план из заметки и выбери дело, на которое сейчас хватит времени и сил.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Тотальный мимими, очень простенько, приятно, я бы еще больше упрощал (в теории уместилось бы на один экран без перегруза), и все остальное попробовал на нейронку скинуть.
+
+Очень интересно было бы самому покопать оценку времени задачи. Идея топ, если будет хорошо работать именно эта механика. Реально столько освобождает забот и можно не замечая так двигаться в нужном векторе. Короче точно есть где разгуляться :)</span>
+    </div>
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://anastasiiatyurnina392-bot.github.io/kbzhu-miniapp/" target="_blank" rel="noopener" aria-label="Открыть: @anastasiia_tuyrnina"><span class="ph" aria-hidden="true">A</span><img src="shots/4.png?v=3" alt="Скриншот: @anastasiia_tuyrnina" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/anastasiia_tuyrnina" target="_blank" rel="noopener">@anastasiia_tuyrnina</a></h2></div>
+    <p>Быстро записываю привычную еду, меняю порции и сразу вижу КБЖУ и остаток за день.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Крадем базу у FatSecret и запускаемся аахахахахха
+
+Голосовой ввод - топ. Если правильно будет все распознавать цены не будет. По себе знаю, что записывать еду просто муторно, никогда не получалось это делать дольше месяца. Поэтому тут нужно ну тупа переть в быстрый ввод, просто вот все построить на быстром вводе. Все остальное уже вторично. 
+
+Первый шаг достойный. Ай лайк ит!</span>
+    </div>
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://artexxik.github.io/mini-app-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @artexxxik"><span class="ph" aria-hidden="true">A</span><img src="shots/5.png?v=3" alt="Скриншот: @artexxxik" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/artexxxik" target="_blank" rel="noopener">@artexxxik</a></h2></div>
+    <p>Сразу видно, какие кормления уже отмечены и когда следующая порция.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">У меня к сожалению нет питомца (хочу), поэтому тут чисто по механике.
+
+Есть домысел, что у братьев наших меньшех не так часто меняется принцип кормления (по крайней мере у моих собачников константа). Один раз выставил дефолт, дальше тупо автоматом добавляешь приемы, а вот данные править только если чет пошло не по плану. Или если принцип поменялся. Еще большая экономия времени, если я выкупил.</span>
+    </div>
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://arinka300103-dotcom.github.io/mini-apps-challenge/stage-2/app/" target="_blank" rel="noopener" aria-label="Открыть: @badambambae"><span class="ph" aria-hidden="true">B</span><img src="shots/6.png?v=3" alt="Скриншот: @badambambae" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/badambambae" target="_blank" rel="noopener">@badambambae</a></h2></div>
+    <p>Мини-апп помогает за пару минут выбрать, что приготовить, с учётом настроения, вкусовых предпочтений и продуктов, которые есть дома.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">ну это имба тотальная. Очень много идей по ходу как еще упростить, но не потерять суть появилось. Это одна из моих главных болей тоже. Сюда точно распознавание продуктов прям из холодильника/на полках, тот же голосовой ввод, и БОЛЬШЕ МЕМОВ. ПРОИСХОДИТ ХИХИКОНЬЕ! Класс, впечатлен, супер хорошо!</span>
+    </div>
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://denismesser.github.io/neuro-challenge/" target="_blank" rel="noopener" aria-label="Открыть: @DenisMeser"><span class="ph" aria-hidden="true">D</span><img src="shots/7.png?v=3" alt="Скриншот: @DenisMeser" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/DenisMeser" target="_blank" rel="noopener">@DenisMeser</a></h2></div>
+    <p>Помогает не забыть записать кормление и сразу увидеть расход смеси и подгузников.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Уже отвечал. Отдал подруге с грудничком на тест, она оценила. Так что тотальный газ. Потенциал заряженный. У меня просто бейбика еще нет :(((</span>
+    </div>
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://diam1d.github.io/ff_chalenge/" target="_blank" rel="noopener" aria-label="Открыть: @Dmitry_ArtRestart"><span class="ph" aria-hidden="true">D</span><img src="shots/8.png?v=3" alt="Скриншот: @Dmitry_ArtRestart" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/Dmitry_ArtRestart" target="_blank" rel="noopener">@Dmitry_ArtRestart</a></h2></div>
+    <p>Передайте семейное поручение и увидьте, кто его принял и что готово.</p>
+    <div class="meta-foot">
+    
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://klaymendel-art.github.io/neurochallenge_gubanovars/" target="_blank" rel="noopener" aria-label="Открыть: @gubanovars"><span class="ph" aria-hidden="true">G</span><img src="shots/9.png?v=3" alt="Скриншот: @gubanovars" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/gubanovars" target="_blank" rel="noopener">@gubanovars</a></h2></div>
+    <p>Pawsport помогает хранить анализы и заключения питомца в одном месте, чтобы быстро показать их ветеринару на приёме.</p>
+    <div class="meta-foot">
+    
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://irvory.github.io/FF_challenge/" target="_blank" rel="noopener" aria-label="Открыть: @irvory0211"><span class="ph" aria-hidden="true">I</span><img src="shots/10.png?v=3" alt="Скриншот: @irvory0211" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/irvory0211" target="_blank" rel="noopener">@irvory0211</a></h2></div>
+    <p>Напоминает переставить машину до начала ограничения парковки.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Да ты шоооооо, очень нишево, я даже никогда о таком бы и не подумал. Прям вот эталон того. о чем мы тут говорили: конкретная боль, изящное решение в два клика. С геолокой... Если работает как надо в России... Уносите меня. Ахуй!
+
+ПС уведомления обязательны! Тогда точно уносите!</span>
+    </div>
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://lika-alt.github.io/neurochallenge/" target="_blank" rel="noopener" aria-label="Открыть: @itsbullet"><span class="ph" aria-hidden="true">I</span><img src="shots/11.png?v=3" alt="Скриншот: @itsbullet" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/itsbullet" target="_blank" rel="noopener">@itsbullet</a></h2></div>
+    <p>Найти замену на смену без личного обзвона коллег, с подтверждением администратора.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Ну прям база базовая. Не доебаться. Сюда трох бэкенда навалить и можно смело выпускать. Как же это заберут многие, уверен. В жизни поле непаханое таких Quality of Life штучек. Брависсимо!</span>
+    </div>
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://kariineeg.github.io/AI-Challenge/" target="_blank" rel="noopener" aria-label="Открыть: @kariineeg"><span class="ph" aria-hidden="true">K</span><img src="shots/12.png?v=3" alt="Скриншот: @kariineeg" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/kariineeg" target="_blank" rel="noopener">@kariineeg</a></h2></div>
+    <p>НОСИ помогает за пару минут выбрать образ под погоду, заменить детали и сохранить любимые сочетания, чтобы утром меньше спешить.</p>
+    <div class="meta-foot">
+    
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://teplometria-bit.github.io/Ff-Chalendge/" target="_blank" rel="noopener" aria-label="Открыть: @Leonid_Kp"><span class="ph" aria-hidden="true">L</span><img src="shots/13.png?v=3" alt="Скриншот: @Leonid_Kp" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/Leonid_Kp" target="_blank" rel="noopener">@Leonid_Kp</a></h2></div>
+    <p>Следуй программе, записывай результаты и отслеживай прогресс в одном месте.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">тяжеловес в здании. Я не знаю, есть ли такое на рынке, но выглядит мега солидно. Под капотом тоже наворотил, это пока фаворит с точки зрения потовыделения, для трех дней ТУПА ВАУ. Прям можно многое там еще крутить и развивать в самостоятельный продукт. Аплодисменты!</span>
+    </div>
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://cavalimmm-create.github.io/first-project/" target="_blank" rel="noopener" aria-label="Открыть: @marinavlady"><span class="ph" aria-hidden="true">M</span><img src="shots/14.png?v=3" alt="Скриншот: @marinavlady" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/marinavlady" target="_blank" rel="noopener">@marinavlady</a></h2></div>
+    <p>Отмечайте привычки каждый день и видите прогресс</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">За биг пикл респект, с точки зрения исполнения топчик. Но к сожалению калорийности самой идеи нет, эх... Хотя я очень попытался ее отыскать. Если цель была чисто потрогать, покопаться в этом всем - отлично. А большего может и не надо. Надеюсь было полезно :)</span>
+    </div>
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://polyaschee.github.io/challenge-app/" target="_blank" rel="noopener" aria-label="Открыть: @polyaschee"><span class="ph" aria-hidden="true">P</span><img src="shots/15.png?v=3" alt="Скриншот: @polyaschee" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/polyaschee" target="_blank" rel="noopener">@polyaschee</a></h2></div>
+    <p>Расскажи, как прошёл день, и получи чек на память.</p>
+    <div class="meta-foot">
+    
+    <span class="badge part">Частично</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://kllmvrd.github.io/app/" target="_blank" rel="noopener" aria-label="Открыть: @uxiustina"><span class="ph" aria-hidden="true">U</span><img src="shots/16.png?v=3" alt="Скриншот: @uxiustina" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/uxiustina" target="_blank" rel="noopener">@uxiustina</a></h2></div>
+    <p>Подбор рецептов по продуктам, времени и КБЖУ с граммовками на порцию.</p>
+    <div class="meta-foot">
+    <div class="note">
+      <button class="note-btn" type="button" aria-label="Прочитать отзыв">💬 Прочитать отзыв</button>
+      <span class="note-bubble" role="tooltip">Вот это прям зрелый продуктовый результат. С точки зрения проработки идеи - сильно. С точки зрения исполнения - сильно. Результат в целом - заебись. Постаралась на славу!</span>
+    </div>
+    <span class="badge done">Готово</span>
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://paqueteke.github.io/stage-completion/" target="_blank" rel="noopener" aria-label="Открыть: @voskkris"><span class="ph" aria-hidden="true">V</span><img src="shots/17.png?v=3" alt="Скриншот: @voskkris" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/voskkris" target="_blank" rel="noopener">@voskkris</a></h2></div>
+    
+    
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://acvadesignsm.github.io/Challenge/app/?v=6" target="_blank" rel="noopener" aria-label="Открыть: @acva_acva"><span class="ph" aria-hidden="true">A</span><img src="shots/18.png?v=3" alt="Скриншот: @acva_acva" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/acva_acva" target="_blank" rel="noopener">@acva_acva</a></h2></div>
+    
+    
   </div>
 </article>
 </main>
