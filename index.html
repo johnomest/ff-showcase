@@ -55,6 +55,14 @@
                padding:0 10px; border-radius:99px; background:rgba(0,0,0,.62); color:#fff;
                font-size:11px; line-height:1; white-space:nowrap; backdrop-filter:blur(6px);
                transition:background .2s, color .2s; }
+  .shot.video::after { content:"▶"; position:absolute; left:50%; top:50%; z-index:1;
+                       transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%;
+                       display:flex; align-items:center; justify-content:center;
+                       background:rgba(0,0,0,.62); color:#fff; font-size:22px; line-height:1;
+                       padding-left:4px; backdrop-filter:blur(6px); pointer-events:none;
+                       transition:background .2s, color .2s, transform .2s; }
+  .shot.video:hover::after, .shot.video:focus-visible::after {
+    background:var(--fg); color:var(--bg); transform:translate(-50%,-50%) scale(1.06); }
   .shot:hover img, .shot:focus-visible img { transform:scale(1.03); }
   .shot:hover .shot-hint, .shot:focus-visible .shot-hint { background:var(--fg); color:var(--bg); }
   .shot:focus-visible { outline:2px solid var(--fg); outline-offset:-2px; }
@@ -78,7 +86,7 @@
 <body>
 <header>
   <h1>Формфактор. Нейронеделя</h1>
-  <p>23 работы · 21–25 декабря</p>
+  <p>25 работ · 21–25 декабря</p>
 </header>
 <main>
 <article class="card">
@@ -460,6 +468,28 @@
       <span class="note-bubble" role="tooltip">Сюда точно activity watch как бэкэнд интеграция и прочие сервисы, можно вообще лють собрать</span>
     </div>
     
+    
+  </div>
+  </div>
+</article>
+<article class="card">
+  <a class="shot video" href="media/figvam-demo.mp4" target="_blank" rel="noopener" aria-label="Открыть: @alena_v_slow_mo"><span class="ph" aria-hidden="true">A</span><img src="shots/24.png?v=1" alt="Скриншот: @alena_v_slow_mo" loading="lazy"><span class="shot-hint" aria-hidden="true">Смотреть демо ▶</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/alena_v_slow_mo" target="_blank" rel="noopener">@alena_v_slow_mo</a></h2></div>
+    <div class="agent">OpenCode / DeepSeek V4.1 Flash 1214 Free</div>
+    <p>Собирает редактируемые блок-схемы сценария прямо на холсте Figma Design — без FigJam и ручного переноса.</p>
+    
+  </div>
+</article>
+<article class="card">
+  <a class="shot" href="https://elenadavydok.github.io/my-mini-app/" target="_blank" rel="noopener" aria-label="Открыть: @Lenaim"><span class="ph" aria-hidden="true">L</span><img src="shots/25.png?v=1" alt="Скриншот: @Lenaim" loading="lazy"><span class="shot-hint" aria-hidden="true">Открыть ↗</span></a>
+  <div class="meta">
+    <div class="top"><h2><a href="https://t.me/Lenaim" target="_blank" rel="noopener">@Lenaim</a></h2></div>
+    <div class="agent">OpenCode / DeepSeek V4.1 Flash 1214 Free</div>
+    <p>Все подписки под контролем</p>
+    <div class="meta-foot">
+    
+    <span class="badge part">Частично</span>
     
   </div>
   </div>
